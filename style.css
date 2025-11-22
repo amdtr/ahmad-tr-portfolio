@@ -611,6 +611,19 @@ footer {
 .copyright { opacity: 0.5; font-size: 0.8rem; }
 .version-tag { background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; margin-left: 10px; }
 
+.scroll-indicator a {
+    color: var(--accent-coffee); /* Change this to your desired color variable */
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding: 10px 15px;
+    border: 1px solid var(--border); /* Optional: add border for visibility */
+    border-radius: 50px;
+}
+
 /* Animations & Mobile */
 .fade-in-up { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.8s forwards; }
 .delay-1 { animation-delay: 0.2s; } .delay-2 { animation-delay: 0.4s; } .delay-3 { animation-delay: 0.6s; }
