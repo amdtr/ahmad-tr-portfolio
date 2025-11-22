@@ -42,21 +42,110 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--text-main); font-weigh
 .container { width: 90%; max-width: 1000px; margin: 0 auto; }
 a { text-decoration: none; transition: 0.3s; }
 
-/* --- NAVBAR --- */
+/* --- NAVBAR (Floating Split Islands) --- */
 .navbar {
-    position: fixed; top: 0; left: 0; width: 100%;
-    background: rgba(253, 251, 247, 0.9); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(44, 36, 32,0.1);
-    z-index: 1000; padding: 15px 0;
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%;
+    
+    /* 1. Make the parent strip transparent so items float */
+    background: transparent !important; 
+    backdrop-filter: none !important;
+    border-bottom: none !important;
+    
+    /* 2. Add top spacing so they float off the edge */
+    padding: 25px 0; 
+    z-index: 1000;
 }
-.nav-flex { display: flex; justify-content: space-between; align-items: center; }
-.logo { font-family: var(--font-serif); font-weight: 800; font-size: 1.5rem; color: var(44, 36, 32,0.8); }
-.coffee-accent-icon { font-size: 1rem; color: var(--accent-gold); margin-left: 5px; }
-.nav-links { list-style: none; display: flex; gap: 30px; align-items: center; }
-.nav-links a { color: rgba(44, 36, 32,0.8); font-weight: 600; font-size: 0.9rem; }
-.nav-links a:hover { color: var(--accent-gold); }
-.nav-cta { border: 1px solid rgba(44, 36, 32,0.3); padding: 8px 16px; border-radius: 50px; color: rgba(44, 36, 32,0.8) !important; }
-.nav-cta:hover { background: rgba(61, 53, 49,0.8); color: white !important; }
+
+.nav-flex { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+/* --- LEFT CONTAINER: LOGO --- */
+.logo { 
+    /* The Glass Style */
+    background: rgba(95, 70, 50, 0.2); /* Light Roast Tan */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    
+    /* The Rectangular Shape */
+    padding: 12px 24px;
+    border-radius: 12px; /* Smooth rectangular corners */
+    
+    /* Typography */
+    font-family: var(--font-serif); 
+    font-weight: 800; 
+    font-size: 1.5rem; 
+    color: white; /* Force white text */
+    
+    /* Subtle Lift */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+}
+
+.coffee-accent-icon { 
+    font-size: 1rem; 
+    color: var(--accent-gold); 
+    margin-left: 5px; 
+}
+
+/* --- RIGHT CONTAINER: NAVIGATION --- */
+.nav-links { 
+    /* The Glass Style */
+    background: rgba(95, 70, 50, 0.2); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    
+    /* The Rectangular Shape */
+    padding: 15px 10px 15px 30px; /* Less padding right because button has its own */
+    border-radius: 12px;
+    
+    list-style: none; 
+    display: flex; 
+    gap: 30px; 
+    align-items: center;
+    margin: 0;
+    
+    /* Subtle Lift */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+}
+
+.nav-links a { 
+    color: rgba(61, 53, 49,0.65); /* Light text for readability */
+    font-weight: 600; 
+    font-size: 0.9rem; 
+}
+
+.nav-links a:hover { 
+    color: var(--accent-gold); 
+}
+
+/* The CTA Button (Refined for dark background) */
+.nav-cta { 
+    border: 1px solid rgba(146, 125, 115, 0.8); 
+    padding: 10px 20px; 
+    border-radius: 8px; /* Matching the tech feel */
+    color: 61, 53, 49,0.8 !important; 
+    background: rgba(255,255,255,0.05); /* Very subtle fill */
+    transition: 0.3s;
+}
+
+.nav-cta:hover { 
+    background: rgba(255, 255, 255, 0.5) !important; 
+    color: #2c2420 !important; /* Dark text on hover */
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* --- MOBILE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Standard hiding for mobile */
+    /* Mobile Menu Trigger would go here if implemented later */
+}
 
 /* --- HERO & FLOATING --- */
 .float-item { position: absolute; color: var(--accent-coffee); opacity: 0.15; z-index: -1; }
